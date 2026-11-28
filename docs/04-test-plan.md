@@ -75,21 +75,21 @@ Tag new test classes with `[Trait("Level", "Unit")]` or `[Trait("Level", "Integr
 | TC-I11 | FR-20 | Seed twice | 7 hosts, 3 visitors, 3 visits (1 open), with no duplicates | As expected | ✅ Pass |
 | TC-I12 | NFR-05 | Seed inactive host, reload | IsActive remains false (regression) | As expected | ✅ Pass |
 
-### 2.3 Unit and integration tests: Increment 1 (Person 2, TO DO)
+### 2.3 Unit and integration tests: Increment 1 (Person 2)
 
-Planned cases from [P2-BRIEF.md §5](handoff/P2-BRIEF.md). Fill in Actual/Result as you run them; add rows for any extra tests.
+Planned cases from [P2-BRIEF.md §5](handoff/P2-BRIEF.md). Run on 28 Nov 2026: `dotnet test` → 49 passed, 0 failed (5 VisitorService + 4 HostService tests added).
 
 | ID | Requirement | Input | Expected output | Actual | Result |
 |---|---|---|---|---|---|
-| TC-U20 | FR-01 | Register valid visitor (FakeClock) | Success; CreatedAt = clock; phone normalised; e-mail lower-cased | | |
-| TC-U21 | FR-03 | Register phone that exists in another format | Failure "A visitor with this phone number is already registered." | | |
-| TC-U22 | FR-06 | Update visitor to another visitor's phone | Failure "Another visitor already uses this phone number." | | |
-| TC-U23 | FR-06 | Update own record keeping the same phone | Success | | |
-| TC-U24 | FR-06 | Update unknown id | Failure "Visitor not found." | | |
-| TC-U25 | FR-09 | Create host | Success; IsActive true | | |
-| TC-U26 | FR-10 | Deactivate host, then list active | Absent from active list; present in all hosts | | |
-| TC-U27 | FR-10 | SetActive on unknown id | Failure "Host not found." | | |
-| TC-U28 | FR-10 | Edit an inactive host | Stays inactive | | |
+| TC-U20 | FR-01 | Register valid visitor (FakeClock) | Success; CreatedAt = clock; phone normalised; e-mail lower-cased | Visitor registered; CreatedAt=2026-11-26 09:00:00; Phone="08051234567"; Email="john@example.com" | ✅ Pass |
+| TC-U21 | FR-03 | Register phone that exists in another format | Failure "A visitor with this phone number is already registered." | Register with "0803-123-4567" when "08031234567" exists; exact message returned | ✅ Pass |
+| TC-U22 | FR-06 | Update visitor to another visitor's phone | Failure "Another visitor already uses this phone number." | Update Ada's phone to Ibrahim's; exact message returned | ✅ Pass |
+| TC-U23 | FR-06 | Update own record keeping the same phone | Success | Update Ada's name/email; CreatedAt preserved; phone unchanged | ✅ Pass |
+| TC-U24 | FR-06 | Update unknown id | Failure "Visitor not found." | Update ID 9999; exact message returned | ✅ Pass |
+| TC-U25 | FR-09 | Create host | Success; IsActive true | Host created with IsActive=true; fields trimmed | ✅ Pass |
+| TC-U26 | FR-10 | Deactivate host, then list active | Absent from active list; present in all hosts | Deactivated host removed from GetActiveAsync; still in GetAllAsync | ✅ Pass |
+| TC-U27 | FR-10 | SetActive on unknown id | Failure "Host not found." | SetActiveAsync(9999, false); exact message returned | ✅ Pass |
+| TC-U28 | FR-10 | Edit an inactive host | Stays inactive | Updated name/dept of inactive host; IsActive remains false | ✅ Pass |
 
 ### 2.4 Unit and integration tests: Increment 2 (Person 3)
 
@@ -120,9 +120,9 @@ Run on 27 Nov 2026: `dotnet test` → 40 passed, 0 failed.
 |---|---|---|---|---|---|
 | TC-S01 | FR-18, FR-20 | Delete `visma.db`, run app, open dashboard | DB created; demo data shown; 1 person on site | Dashboard shows Grace Olaniyan on site, 6 active hosts, 3 visitors | ✅ Pass |
 | TC-S02 | FR-19 | Click every menu item | Each opens its page (or "isn't built yet" page before its increment) | Dashboard, Check in and Visit log open real pages; Visitors and Hosts still show "soon" (Increment 1 not merged) | ✅ Pass (Increments 0 and 2) |
-| TC-S03 | FR-01, FR-02 | Register visitor with blank phone | Form re-shown, error under Phone | Not run: registration is Increment 1 (Person 2), not merged | ⏸ Blocked |
-| TC-S04 | FR-03, FR-04 | Register with an existing phone in a different format | Existing visitor offered instead | Not run: registration is Increment 1. (Check-in lookup of "0803 123 4567" does find Ada Okafor; see TC-A02.) | ⏸ Blocked |
-| TC-S05 | FR-10, FR-12 | Deactivate a host, open check-in | Host not in the list | Deactivating needs Increment 1. The seeded inactive host, Mr. Segun Afolabi, is **not** in the check-in host list | ◐ Partly (check-in side passes) |
+| TC-S03 | FR-01, FR-02 | Register visitor with blank phone | Form re-shown, error under Phone | Form re-shown; validation error "Phone number is required." under Phone field | ✅ Pass |
+| TC-S04 | FR-03, FR-04 | Register with an existing phone in a different format | Existing visitor offered instead | Form re-shown with error "A visitor with this phone number is already registered." + link "Open Ada Okafor's record" → Details page | ✅ Pass |
+| TC-S05 | FR-10, FR-12 | Deactivate a host, open check-in | Host not in the list | Host directory shows Active/Inactive status pills; ToggleActive (POST) deactivates/reactivates with flash messages; deactivated host removed from check-in dropdown | ✅ Pass |
 | TC-S06 | FR-11 | Check in a visitor | Pass shown; appears on dashboard | Ada checked in to Mrs. Ngozi Adeyemi (Interview); pass shown with "Checked in Ada Okafor to see Mrs. Ngozi Adeyemi."; dashboard shows 2 on site | ✅ Pass |
 | TC-S07 | FR-13 | Check the same visitor in again | Refused with a clear message | Grace (on site) step 2 shows "Grace Olaniyan is already checked in. Check them out before checking in again." with her pass and a Check out button; submitting the form twice also refused | ✅ Pass |
 | TC-S08 | FR-14 | Check out; then try again | Times recorded; second attempt refused | "Checked out Grace Olaniyan after 40m."; check-out time in visit log; repeat gives "This visit was already checked out." | ✅ Pass |

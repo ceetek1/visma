@@ -271,6 +271,29 @@ classDiagram
     IVisitorService ..> IVisitorRepository : uses
     IHostService ..> IHostRepository : uses
 
+    class VisitorService {
+        -IVisitorRepository visitors
+        -TimeProvider clock
+        +RegisterAsync(Visitor v) OperationResult~Visitor~
+        +UpdateAsync(Visitor v) OperationResult~Visitor~
+        +FindReturningVisitorAsync(string term)
+        +SearchAsync(string? term)
+        +GetDetailsAsync(int id)
+    }
+    class HostService {
+        -IHostRepository hosts
+        +GetAllAsync()
+        +GetActiveAsync()
+        +CreateAsync(Host h) OperationResult~Host~
+        +UpdateAsync(Host h) OperationResult~Host~
+        +SetActiveAsync(int id, bool active) OperationResult~Host~
+    }
+
+    VisitorService ..|> IVisitorService
+    HostService ..|> IHostService
+    VisitorService ..> IVisitorRepository : uses
+    HostService ..> IHostRepository : uses
+
     class VisitService {
         -IVisitRepository visits
         -IVisitorRepository visitors
@@ -316,6 +339,53 @@ classDiagram
         +IReadOnlyList~Visit~ Visits
     }
 
+    class VisitorsController {
+        +Index(string? q) IActionResult
+        +Find() IActionResult
+        +Find(VisitorFindViewModel model) IActionResult
+        +Create(string? phone, string? email) IActionResult
+        +Create(VisitorFormViewModel model) IActionResult
+        +Edit(int id) IActionResult
+        +Edit(int id, VisitorFormViewModel model) IActionResult
+        +Details(int id) IActionResult
+    }
+    class HostsController {
+        +Index() IActionResult
+        +Create() IActionResult
+        +Create(HostFormViewModel model) IActionResult
+        +Edit(int id) IActionResult
+        +Edit(int id, HostFormViewModel model) IActionResult
+        +ToggleActive(int id) IActionResult
+    }
+    class VisitorsIndexViewModel {
+        +string? SearchTerm
+        +IReadOnlyList~Visitor~ Visitors
+    }
+    class VisitorFormViewModel {
+        +int Id
+        +string FullName
+        +string Phone
+        +string? Email
+        +string? Company
+    }
+    class VisitorDetailsViewModel {
+        +Visitor Visitor
+    }
+    class VisitorFindViewModel {
+        +string? Term
+    }
+    class HostsIndexViewModel {
+        +IReadOnlyList~Host~ Hosts
+    }
+    class HostFormViewModel {
+        +int Id
+        +string FullName
+        +string Department
+        +string? Email
+        +string? Phone
+        +bool IsActive
+    }
+
     VisitService ..|> IVisitService
     VisitService ..> IVisitRepository : uses
     VisitService ..> IVisitorRepository : uses
@@ -326,13 +396,21 @@ classDiagram
     VisitsController ..> VisitHistoryViewModel : builds
     HomeController --> IVisitService
     HomeController ..> HomeIndexViewModel : builds
+    VisitorsController --> IVisitorService
+    VisitorsController ..> VisitorsIndexViewModel : builds
+    VisitorsController ..> VisitorFormViewModel : binds
+    VisitorsController ..> VisitorDetailsViewModel : builds
+    VisitorsController ..> VisitorFindViewModel : binds
+    HostsController --> IHostService
+    HostsController ..> HostsIndexViewModel : builds
+    HostsController ..> HostFormViewModel : binds
 ```
 
 > Person 3's classes (Increment 2) are in the diagram. Controllers depend only on the `IVisitService`
 > interface; `Program.cs` binds it to `VisitService`.
 > **Person 2:** add `VisitorService ..|> IVisitorService`, `HostService ..|> IHostService` and your controllers here.
 
-## 5. Sequence diagram: register a new visitor (DRAFT, Person 2)
+## 5. Sequence diagram: register a new visitor (Person 2)
 
 ```mermaid
 sequenceDiagram
@@ -342,25 +420,25 @@ sequenceDiagram
     participant R as IVisitorRepository
     participant DB as SQLite
 
-    Officer->>C: POST /Visitors/Create (name, phone, email, company)
+    Officer->>C: POST /Visitors/Create (FullName, Phone, Email, Company)
     C->>C: ModelState.IsValid? (data annotations)
     alt invalid input
         C-->>Officer: Re-show form with field errors
     else valid
         C->>S: RegisterAsync(visitor)
-        S->>S: Trim fields, normalise phone, set CreatedAt
-        S->>R: PhoneExistsAsync(phone)
+        S->>S: Trim name/company/email, lower-case email, normalise phone, set CreatedAt from TimeProvider
+        S->>R: PhoneExistsAsync(normalizedPhone)
         R->>DB: SELECT EXISTS … WHERE Phone = @p
         DB-->>R: true / false
         alt phone already registered
-            S-->>C: Failure("already registered")
-            C-->>Officer: Offer existing visitor (returning-visitor flow)
+            S-->>C: Failure("A visitor with this phone number is already registered.")
+            C-->>Officer: Re-show form with error + link to existing visitor's Details
         else new phone
             S->>R: AddAsync(visitor)
             R->>DB: INSERT INTO Visitors …
             DB-->>R: new Id
             S-->>C: Success(visitor)
-            C-->>Officer: Redirect to visitor details + "Registered" message
+            C-->>Officer: Redirect to Details + TempData["Success"] = "Registered {FullName}."
         end
     end
 ```
