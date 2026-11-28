@@ -89,3 +89,5 @@ Security asks who visited the Bursary last Tuesday. The officer filters the visi
 ## 5. Validation of requirements
 
 Requirements were reviewed by all three members against the MVP brief (register, record purpose, identify host, track check-in/out). Each requirement has an owner, and each **M**ust requirement maps to at least one test case in [04-test-plan.md](04-test-plan.md).
+
+Validated by Person 2 on 2026-11-28: FR-01 to FR-10 implemented and covered by tests TC-U20–U28.

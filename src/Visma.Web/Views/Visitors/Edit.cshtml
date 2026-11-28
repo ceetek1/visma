@@ -1,0 +1,64 @@
+@model VisitorFormViewModel
+@{
+    ViewData["Title"] = "Edit visitor";
+}
+
+<section class="panel">
+    <header class="panel-head">
+        <h2 class="panel-title">Edit visitor</h2>
+        <p class="panel-sub">Update the visitor's details. Required fields are marked with <span class="text-danger">*</span>.</p>
+    </header>
+
+    <div class="panel-body">
+        <form method="post" novalidate>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedAt" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="row g-3">
+                <div class="col-12">
+                    <label asp-for="FullName" class="form-label">
+                        Full name <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="FullName" class="form-control" placeholder="Ada Okafor" autocomplete="name" />
+                    <span asp-validation-for="FullName" class="small text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="Phone" class="form-label">
+                        Phone number <span class="text-danger">*</span>
+                    </label>
+                    <input asp-for="Phone" class="form-control" placeholder="0803 123 4567" autocomplete="tel" />
+                    <span asp-validation-for="Phone" class="small text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <label asp-for="Email" class="form-label">E-mail</label>
+                    <input asp-for="Email" type="email" class="form-control" placeholder="ada@example.com" autocomplete="email" />
+                    <span asp-validation-for="Email" class="small text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                    <label asp-for="Company" class="form-label">Company</label>
+                    <input asp-for="Company" class="form-control" placeholder="Acme Corporation" autocomplete="organization" />
+                    <span asp-validation-for="Company" class="small text-danger"></span>
+                </div>
+            </div>
+
+            <hr class="my-3" />
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-check" aria-hidden="true"></i>
+                    Save changes
+                </button>
+                <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
