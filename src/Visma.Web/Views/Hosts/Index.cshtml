@@ -1,0 +1,83 @@
+@model HostsIndexViewModel
+@{
+    ViewData["Title"] = "Hosts";
+}
+
+<section class="panel">
+    <header class="panel-head d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h2 class="panel-title mb-0">Host directory</h2>
+            <p class="panel-sub mb-0">Staff members who can receive visitors.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-person-plus" aria-hidden="true"></i>
+            Add host
+        </a>
+    </header>
+
+    <div class="panel-body">
+        @if (Model.IsEmpty)
+        {
+            <partial name="_EmptyState" model='new EmptyStateModel("bi-person-vcard", "No hosts yet",
+                "Add the first host to start checking in visitors.", "Add host", Url.Action("Create"))' />
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">E-mail</th>
+                            <th scope="col">Phone / ext.</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var h in Model.Hosts)
+                        {
+                            <tr>
+                                <td>@h.FullName</td>
+                                <td>@h.Department</td>
+                                <td>@(h.Email ?? "—")</td>
+                                <td>@(h.Phone ?? "—")</td>
+                                <td>
+                                    @if (h.IsActive)
+                                    {
+                                        <span class="status status-in"><span class="status-dot" aria-hidden="true"></span>Active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status status-out"><span class="status-dot" aria-hidden="true"></span>Inactive</span>
+                                    }
+                                </td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Edit" asp-route-id="@h.Id" class="btn btn-outline-secondary"
+                                           title="Edit host">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
+                                        </a>
+                                        <form method="post" asp-action="ToggleActive" asp-route-id="@h.Id">
+                                            <button type="submit" class="btn @(h.IsActive ? "btn-outline-warning" : "btn-outline-success")"
+                                                    title="@(h.IsActive ? "Deactivate" : "Reactivate") @h.FullName">
+                                                @(h.IsActive
+                                                    ? "<i class=\"bi bi-x-circle\" aria-hidden=\"true\"></i> Deactivate"
+                                                    : "<i class=\"bi bi-check-circle\" aria-hidden=\"true\"></i> Reactivate")
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
