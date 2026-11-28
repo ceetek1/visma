@@ -1,0 +1,128 @@
+@model VisitorsIndexViewModel
+@inject NavigationHelper Nav
+@{
+    ViewData["Title"] = "Visitors";
+
+    // Pre-compute empty state data to avoid complex C# in partial attributes
+    EmptyStateModel? emptyStateModel = null;
+    if (Model.IsEmpty)
+    {
+        if (Model.HasSearched)
+        {
+            var phoneHint = "";
+            var term = Model.SearchTerm ?? "";
+            if (!string.IsNullOrWhiteSpace(term) && !term.Contains('@'))
+            {
+                phoneHint = $" Pre-fill phone: <code>{term}</code>.";
+            }
+
+            string? prefillPhone = null;
+            if (!term.Contains('@'))
+            {
+                prefillPhone = term;
+            }
+
+            emptyStateModel = new EmptyStateModel(
+                "bi-people",
+                $"No visitors match '{Model.SearchTerm}'",
+                $"No visitors found matching '{Model.SearchTerm}'.{phoneHint}",
+                "Register a visitor",
+                Url.Action("Create", new { phone = prefillPhone }));
+        }
+        else
+        {
+            emptyStateModel = new EmptyStateModel(
+                "bi-people",
+                "No visitors yet",
+                "Register the first visitor to see them here.",
+                "Register a visitor",
+                Url.Action("Create"));
+        }
+    }
+}
+
+<section class="panel">
+    <header class="panel-head">
+        <h2 class="panel-title">Visitors</h2>
+        <p class="panel-sub">Search, register, and manage visitors.</p>
+    </header>
+
+    <div class="panel-body">
+        @* Search box + Register button *@
+        <form method="get" class="row g-2 mb-3" role="search">
+            <div class="col-12 col-md-8">
+                <label for="q" class="visually-hidden">Search visitors</label>
+                <input type="search" name="q" id="q" class="form-control"
+                       placeholder="Name, phone, e-mail or company"
+                       value="@Model.SearchTerm" aria-label="Search visitors" />
+            </div>
+            <div class="col-12 col-md-4 d-grid d-md-flex gap-2">
+                <a asp-action="Find" class="btn btn-outline-secondary">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    Returning visitor?
+                </a>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="bi bi-person-plus" aria-hidden="true"></i>
+                    Register a visitor
+                </a>
+            </div>
+        </form>
+
+        @* Results table or empty state *@
+        @if (emptyStateModel != null)
+        {
+            <partial name="_EmptyState" model="emptyStateModel" />
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">E-mail</th>
+                            <th scope="col">Company</th>
+                            <th scope="col">Registered</th>
+                            <th scope="col" class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var v in Model.Visitors)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-action="Details" asp-route-id="@v.Id">@v.FullName</a>
+                                </td>
+                                <td>@v.Phone</td>
+                                <td>@(v.Email ?? "—")</td>
+                                <td>@(v.Company ?? "—")</td>
+                                <td>@v.CreatedAt.ToDisplayTime()</td>
+                                <td class="text-end">
+                                    <div class="btn-group btn-group-sm" role="group">
+                                        <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-outline-secondary"
+                                           title="Edit visitor">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i>
+                                        </a>
+                                        @if (Nav.Exists("Visits", "CheckIn"))
+                                        {
+                                            <a asp-controller="Visits" asp-action="CheckIn" asp-route-visitorId="@v.Id"
+                                               class="btn btn-primary" title="Check in @v.FullName">
+                                                <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                                                Check in
+                                            </a>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

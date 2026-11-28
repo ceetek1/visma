@@ -1,0 +1,85 @@
+@model VisitorDetailsViewModel
+@inject NavigationHelper Nav
+@{
+    ViewData["Title"] = Model.Visitor.FullName;
+    var v = Model.Visitor;
+}
+
+<section class="panel">
+    <header class="panel-head d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <div>
+            <h2 class="panel-title mb-0">@v.FullName</h2>
+            <p class="panel-sub mb-0">Registered @v.CreatedAt.ToDisplayTime()</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Edit" asp-route-id="@v.Id" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-pencil" aria-hidden="true"></i>
+                Edit
+            </a>
+            @if (Nav.Exists("Visits", "CheckIn"))
+            {
+                <a asp-controller="Visits" asp-action="CheckIn" asp-route-visitorId="@v.Id"
+                   class="btn btn-primary btn-sm">
+                    <i class="bi bi-box-arrow-in-right" aria-hidden="true"></i>
+                    Check in
+                </a>
+            }
+        </div>
+    </header>
+
+    <div class="panel-body">
+        <dl class="row mb-4">
+            <dt class="col-sm-3">Phone</dt>
+            <dd class="col-sm-9">@v.Phone</dd>
+
+            <dt class="col-sm-3">E-mail</dt>
+            <dd class="col-sm-9">@(v.Email ?? "—")</dd>
+
+            <dt class="col-sm-3">Company</dt>
+            <dd class="col-sm-9">@(v.Company ?? "—")</dd>
+        </dl>
+
+        <h3 class="h5 mb-3">Visit history</h3>
+
+        @if (Model.HasVisits)
+        {
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th scope="col">Date in</th>
+                            <th scope="col">Host</th>
+                            <th scope="col">Department</th>
+                            <th scope="col">Purpose</th>
+                            <th scope="col">Checked out</th>
+                            <th scope="col">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var visit in v.Visits.OrderByDescending(x => x.CheckInTime))
+                        {
+                            <tr>
+                                <td>@visit.CheckInTime.ToDisplayTime()</td>
+                                <td>@(visit.Host?.FullName ?? "—")</td>
+                                <td>@(visit.Host?.Department ?? "—")</td>
+                                <td>@visit.Purpose.GetDisplayName()</td>
+                                <td>@visit.CheckOutTime.ToDisplayTime()</td>
+                                <td><partial name="_StatusBadge" model="visit.Status" /></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <partial name="_EmptyState" model='new EmptyStateModel("bi-journal", "No visits yet",
+                "This visitor has not been checked in yet.", "Check them in",
+                Nav.Exists("Visits", "CheckIn") ? Url.Action("CheckIn", "Visits", new { visitorId = v.Id }) : "#")' />
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

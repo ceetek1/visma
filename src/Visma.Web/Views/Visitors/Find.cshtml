@@ -1,0 +1,40 @@
+@model VisitorFindViewModel
+@{
+    ViewData["Title"] = "Find returning visitor";
+}
+
+<section class="panel">
+    <header class="panel-head">
+        <h2 class="panel-title">Find returning visitor</h2>
+        <p class="panel-sub">Quickly look up a visitor by phone number or e-mail.</p>
+    </header>
+
+    <div class="panel-body">
+        <form method="post" class="row g-3" novalidate>
+            <div class="col-12 col-md-6">
+                <label asp-for="Term" class="form-label">Phone number or e-mail</label>
+                <input asp-for="Term" class="form-control" placeholder="0803 123 4567 or ada@example.com" autocomplete="off" />
+                <span asp-validation-for="Term" class="small text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6 d-flex align-items-end">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    Find visitor
+                </button>
+            </div>
+        </form>
+
+        <hr class="my-3" />
+
+        <p class="small text-muted">
+            <a asp-action="Create" class="text-decoration-none">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                Register a new visitor instead
+            </a>
+        </p>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
