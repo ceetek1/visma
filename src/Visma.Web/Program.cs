@@ -29,7 +29,7 @@ builder.Services.AddVismaData($"Data Source={dbPath}");
 // ---- Business layer ----------------------------------------------------------
 // Person 2 (Increment 1): uncomment once the classes exist in Visma.Core/Services
 builder.Services.AddScoped<IVisitorService, VisitorService>();
-// builder.Services.AddScoped<IHostService, HostService>(); // TODO: uncomment after HostService is created
+builder.Services.AddScoped<IHostService, HostService>();
 //
 // Person 3 (Increment 2):
 builder.Services.AddScoped<IVisitService, VisitService>();
