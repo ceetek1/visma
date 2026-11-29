@@ -513,8 +513,7 @@ h1, h2, h3, .display-font {
 }
 
 /* Dark mode greens are lighter, so dark text keeps the strip readable (WCAG AA). */
-[data-bs-theme="dark"] .pass-strip,
-[data-bs-theme="dark"] .is-ready .increment-marker {
+[data-bs-theme="dark"] .pass-strip {
     color: #08140F;
 }
 
@@ -654,63 +653,6 @@ h1, h2, h3, .display-font {
     margin: 0;
 }
 
-.increment-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.increment {
-    display: grid;
-    grid-template-columns: 2.25rem 1fr auto;
-    gap: 1rem;
-    align-items: center;
-    padding: .9rem 0;
-    border-top: 1px solid var(--v-rule);
-}
-
-.increment-marker {
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    border: 2px solid var(--v-rule);
-    color: var(--v-muted);
-}
-
-.is-ready .increment-marker {
-    background: var(--v-pass);
-    border-color: var(--v-pass);
-    color: #fff;
-}
-
-.increment-name {
-    font-weight: 700;
-    margin: 0;
-}
-
-.increment-owner {
-    font-weight: 400;
-    color: var(--v-muted);
-    margin-left: .35rem;
-}
-
-.increment-summary {
-    margin: 0;
-    color: var(--v-muted);
-}
-
-.increment-state {
-    font-size: .9rem;
-    color: var(--v-muted);
-}
-
-.is-ready .increment-state {
-    color: var(--v-pass);
-    font-weight: 700;
-}
-
 /* ---------- 9. Empty state & placeholder pages ---------- */
 .empty-state {
     text-align: center;
@@ -769,16 +711,6 @@ h1, h2, h3, .display-font {
 
     .pass {
         max-width: none;
-    }
-}
-
-@media (max-width: 575.98px) {
-    .increment {
-        grid-template-columns: 2.25rem 1fr;
-    }
-
-    .increment-state {
-        grid-column: 2;
     }
 }
 

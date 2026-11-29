@@ -119,7 +119,7 @@ Run on 27 Nov 2026: `dotnet test` → 40 passed, 0 failed.
 | ID | Requirement | Steps | Expected output | Actual | Result |
 |---|---|---|---|---|---|
 | TC-S01 | FR-18, FR-20 | Delete `visma.db`, run app, open dashboard | DB created; demo data shown; 1 person on site | Dashboard shows Grace Olaniyan on site, 6 active hosts, 3 visitors | ✅ Pass |
-| TC-S02 | FR-19 | Click every menu item | Each opens its page (or "isn't built yet" page before its increment) | Dashboard, Check in and Visit log open real pages; Visitors and Hosts still show "soon" (Increment 1 not merged) | ✅ Pass (Increments 0 and 2) |
+| TC-S02 | FR-19 | Click every menu item | Each opens its page (or "isn't built yet" page before its increment) | All five items open real pages on merged `main` (29 Nov); no "soon" tags left | ✅ Pass |
 | TC-S03 | FR-01, FR-02 | Register visitor with blank phone | Form re-shown, error under Phone | Form re-shown; validation error "Phone number is required." under Phone field | ✅ Pass |
 | TC-S04 | FR-03, FR-04 | Register with an existing phone in a different format | Existing visitor offered instead | Form re-shown with error "A visitor with this phone number is already registered." + link "Open Ada Okafor's record" → Details page | ✅ Pass |
 | TC-S05 | FR-10, FR-12 | Deactivate a host, open check-in | Host not in the list | Host directory shows Active/Inactive status pills; ToggleActive (POST) deactivates/reactivates with flash messages; deactivated host removed from check-in dropdown | ✅ Pass |
@@ -132,17 +132,15 @@ Run on 27 Nov 2026: `dotnet test` → 40 passed, 0 failed.
 
 ### 2.6 Acceptance tests (SRS scenarios)
 
-| ID | Scenario | Expected outcome | Result |
-|---|---|---|---|
-Run on 27 Nov 2026 by Person 1 against the Increment 2 branch. **Repeat as a team walkthrough** once Increment 1
-is merged, and record it for the demo video.
+A02, A03 and A05 were run on 27 Nov 2026 against the Increment 2 branch; A01 and A04 on 29 Nov 2026 against merged
+`main` (all three increments), by Person 1. **Repeat all five as a team walkthrough** when recording the demo video.
 
 | ID | Scenario | Expected outcome | Result |
 |---|---|---|---|
-| TC-A01 | S1: First-time visitor | Registered and checked in within 3 screens | ⏸ Blocked: registration (Increment 1) not merged. Check-in half: 3 screens (find → host and purpose → pass) ✅ |
+| TC-A01 | S1: First-time visitor | Registered and checked in within 3 screens | ◐ Partly: works end to end (search "0807 555 1212" → no match → *Register them* with the phone pre-filled → "Registered Chiamaka Obi." → *Check in* → Dr. Chinedu Eze, Meeting → pass; on the dashboard). But it takes **4 screens** before the pass (find, register, visitor details, host and purpose), not 3: see D-07 |
 | TC-A02 | S2: Returning visitor (+ double check-in refused) | Found by formatted phone; double check-in blocked | ✅ Pass: "0803 123 4567" went straight to step 2 for Ada; checking in an on-site visitor was refused |
 | TC-A03 | S3: Visitor leaves | Checked out; no longer on site; repeat refused | ✅ Pass: Check out on the dashboard pass; gone from "On site now"; repeat refused |
-| TC-A04 | S4: Staff member leaves | Host hidden from check-in, kept in history | ◐ Partly: inactive Mr. Afolabi is hidden from check-in and listed as "(no longer here)" in the visit log filter; deactivating someone needs Increment 1 |
+| TC-A04 | S4: Staff member leaves | Host hidden from check-in, kept in history | ✅ Pass: Ibrahim visited Mrs. Ngozi Adeyemi and left; Hosts → *Deactivate* → "Deactivated Mrs. Ngozi Adeyemi. They no longer appear at check-in."; she is missing from the check-in host list; the visit log still finds the visit, labelled "Administration (no longer here)" |
 | TC-A05 | S5: Question about the past | Correct visits found by date + host | ✅ Pass: date range + host filter returned only that host's visits |
 
 ## 3. Defect log
@@ -154,3 +152,6 @@ is merged, and record it for the demo video.
 | D-03 | Increment 0, accessibility review | White text on light-green pass strip in dark mode below 4.5:1 contrast | Dark text in dark mode | Fixed |
 | D-04 | Increment 2, system test TC-S10 | At 375 px the visit log's date and host filters overflowed their panel, and the visit log and dashboard tables were cut off (Check out button off-screen) | Shrinkable filter grid; tables become labelled stacked cards below 576 px | Fixed |
 | D-05 | Increment 2, accessibility review | Bootstrap's grey outline buttons ("Check out", "Back to dashboard") below 4.5:1 contrast in dark mode | Secondary buttons use the theme's ink and rule colours | Fixed |
+| D-06 | Integration, acceptance test TC-A04 | Hosts page showed the raw markup `<i class="bi bi-x-circle" …></i> Deactivate` on every Deactivate/Reactivate button: the icon HTML was a C# string, which Razor encodes | `@if` / `else` with real markup in `Views/Hosts/Index.cshtml` (screenshot `qa-d06-hosts-buttons-fixed.png`) | Fixed (Person 1, for review by Person 2) |
+| D-07 | Integration, acceptance test TC-A01 | Registering from check-in lands on visitor details, so a first-time visitor needs 4 screens before the pass, not the 3 in TC-A01 | Suggested: when registration is opened from check-in, redirect to `/Visits/CheckIn?visitorId={id}` after saving (Person 2's `VisitorsController.Create`) | Open (Person 2) |
+| D-08 | Integration, accessibility review | Hosts "Deactivate" button uses Bootstrap's yellow `btn-outline-warning`: yellow text on white is well below 4.5:1 contrast | Suggested: a theme colour with enough contrast (e.g. `btn-outline-secondary`, or the signal red for a destructive action) | Open (Person 2) |

@@ -62,9 +62,14 @@
                                         <form method="post" asp-action="ToggleActive" asp-route-id="@h.Id">
                                             <button type="submit" class="btn @(h.IsActive ? "btn-outline-warning" : "btn-outline-success")"
                                                     title="@(h.IsActive ? "Deactivate" : "Reactivate") @h.FullName">
-                                                @(h.IsActive
-                                                    ? "<i class=\"bi bi-x-circle\" aria-hidden=\"true\"></i> Deactivate"
-                                                    : "<i class=\"bi bi-check-circle\" aria-hidden=\"true\"></i> Reactivate")
+                                                @if (h.IsActive)
+                                                {
+                                                    <i class="bi bi-x-circle" aria-hidden="true"></i><text> Deactivate</text>
+                                                }
+                                                else
+                                                {
+                                                    <i class="bi bi-check-circle" aria-hidden="true"></i><text> Reactivate</text>
+                                                }
                                             </button>
                                         </form>
                                     </div>

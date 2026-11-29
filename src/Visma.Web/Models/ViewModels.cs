@@ -16,21 +16,12 @@ public class HomeIndexViewModel
     /// <summary>Today's figures from IVisitService.GetDashboardStatsAsync.</summary>
     public DashboardStats Stats { get; init; } = new(0, 0, 0, 0);
 
-    /// <summary>
-    /// Feature progress shown while increments are being built.
-    /// Remove (with the panel in Views/Home/Index.cshtml) once all three increments are merged.
-    /// </summary>
-    public IReadOnlyList<IncrementStatus> Increments { get; init; } = [];
-
     /// <summary>"Good morning" / "Good afternoon" / "Good evening".</summary>
     public string Greeting { get; init; } = "Hello";
 
     /// <summary>Local date for the header.</summary>
     public DateTimeOffset LocalNow { get; init; }
 }
-
-/// <summary>One increment in the Incremental process model and whether its code has landed.</summary>
-public record IncrementStatus(string Name, string Owner, string Summary, bool IsReady);
 
 /// <summary>Sidebar link. Points to "Coming soon" until the controller exists.</summary>
 public record NavLinkModel(string Controller, string Action, string Label, string Icon);

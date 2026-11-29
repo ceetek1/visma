@@ -106,25 +106,3 @@
         </div>
     }
 </section>
-
-<section class="panel increments" aria-labelledby="incrementsHeading">
-    <header class="panel-head">
-        <h2 id="incrementsHeading" class="panel-title">Project increments</h2>
-        <p class="panel-sub">VISMA is built in three increments. Each one switches on in the menu when its code is merged.</p>
-    </header>
-    <ol class="increment-list">
-        @foreach (var inc in Model.Increments)
-        {
-            <li class="increment @(inc.IsReady ? "is-ready" : "is-waiting")">
-                <span class="increment-marker" aria-hidden="true">
-                    <i class="bi @(inc.IsReady ? "bi-check-lg" : "bi-hourglass-split")"></i>
-                </span>
-                <div>
-                    <p class="increment-name">@inc.Name <span class="increment-owner">@inc.Owner</span></p>
-                    <p class="increment-summary">@inc.Summary</p>
-                </div>
-                <span class="increment-state">@(inc.IsReady ? "Ready" : "In progress")</span>
-            </li>
-        }
-    </ol>
-</section>
