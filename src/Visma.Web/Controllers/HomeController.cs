@@ -11,7 +11,6 @@ namespace Visma.Web.Controllers;
 /// </summary>
 public class HomeController(
     IVisitService visitService,
-    NavigationHelper nav,
     TimeProvider clock) : Controller
 {
     /// <summary>GET / : today's figures and everyone on site, each with a Check out button.</summary>
@@ -30,14 +29,6 @@ public class HomeController(
                 < 17 => "Good afternoon",
                 _ => "Good evening"
             },
-            Increments =
-            [
-                new("Foundation", "Person 1", "Layered solution, database, seed data, layout", true),
-                new("Registration and hosts", "Person 2", "Register visitors, find returning visitors, manage the host directory",
-                    nav.Exists("Visitors") && nav.Exists("Hosts")),
-                new("Visits and dashboard", "Person 3", "Check in, check out, live dashboard and visit history",
-                    nav.Exists("Visits", "CheckIn")),
-            ]
         };
 
         return View(model);
