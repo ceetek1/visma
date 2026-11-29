@@ -174,7 +174,7 @@ You coordinate testing for the team. Don't do all of it yourself; assign rows.
 1. **System tests:** run TC-S01–S11 in [04-test-plan.md §2.5](../04-test-plan.md) on the **merged** `main` (after both increments land). Fill in Actual and Result. Rows S03–S05 are Person 2's to execute; collect them.
 2. **Acceptance tests:** walk through scenarios S1–S5 ([SRS §4](../02-srs.md)) with the whole team watching (TC-A01–A05).
 3. **Defect log:** record anything that fails in §3 of the test plan (D-04, D-05, …) with who fixed it.
-4. **Demo video script:** write `docs/demo-script.md`, a 3–5 minute running order that follows S1 → S5, plus edge cases: blank required field, duplicate phone, double check-in refused, double check-out refused, inactive host missing from the list, phone layout and dark mode.
+4. **Demo video script:** write `docs/demo-script.md`, a running order of **3 minutes at most** (changed from 3–5 minutes on 29 Nov 2026) that follows S1 → S5, plus edge cases: blank required field, duplicate phone, double check-in refused, double check-out refused, inactive host missing from the list, phone layout and dark mode.
 5. **Screenshots:** collect everyone's into `docs/screenshots/` and check that every core feature has one.
 
 ---

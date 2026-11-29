@@ -69,7 +69,8 @@ All three increments are merged into `main`, and the final integration check pas
 - System tests TC-S01–S11 all pass; acceptance tests: 4 pass, TC-A01 partly (see defect D-07)
 - Open defects: **D-07** (registering from check-in takes an extra screen) and **D-08** (low-contrast Deactivate
   button), both Person 2, neither blocks a core feature. See the [defect log](docs/04-test-plan.md#3-defect-log).
-- Still to do: record the demo video ([script](docs/demo-script.md)) and fill in the team's names.
+- Still to do: record the demo video, **3 minutes at most** ([script](docs/demo-script.md), timed to 2:50), and fill
+  in the team's names.
 
 **For the state of the finished system, read [HANDOFF-P3.md](docs/handoff/HANDOFF-P3.md) (the final integration note).**
 To learn how the code fits together, start with [HANDOFF-P1.md](docs/handoff/HANDOFF-P1.md).
@@ -88,6 +89,6 @@ To learn how the code fits together, start with [HANDOFF-P1.md](docs/handoff/HAN
 | [Brief: Person 3](docs/handoff/P3-BRIEF.md) | Visits and dashboard + QA lead duties |
 | [Handoff: Person 2](docs/handoff/HANDOFF-P2.md) | What Increment 1 delivered and how to check it |
 | [Handoff: Person 3](docs/handoff/HANDOFF-P3.md) | What Increment 2 delivered, plus the final integration check and test summary |
-| [Demo script](docs/demo-script.md) | Running order for the 3–5 minute demo video |
+| [Demo script](docs/demo-script.md) | Timed running order for the demo video (under 3 minutes) |
 | [Screenshots](docs/screenshots/) | Application screenshots for the report |
 | [Contributing](CONTRIBUTING.md) | Branches, commits, pull requests |

@@ -94,7 +94,7 @@ Open defects: **D-07** and **D-08** (both Person 2, neither blocks a core featur
 
 ## 6. Demo
 
-- Script: [`docs/demo-script.md`](../demo-script.md)
+- Script: [`docs/demo-script.md`](../demo-script.md), timed to 2:50 (limit: 3 minutes)
 - Video link: _[unlisted YouTube / Drive link with view access]_
 - Recorded on: _[date]_
 
