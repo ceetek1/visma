@@ -8,8 +8,10 @@ The remaining Increment 2 work (tests, screens, dashboard, docs, QA) was complet
 `feature/p3-visits-completion`, following [P3-BRIEF.md](P3-BRIEF.md).
 **Branch / PR:** `feature/p3-visits-dashboard` → [PR #2](https://github.com/ceetek1/visma/pull/2) (merged 27 Nov 2026);
 `feature/p3-visits-completion` → [PR #3](https://github.com/ceetek1/visma/pull/3) (merged 27 Nov 2026);
-final integration (this note, increments panel removed, D-06) → `chore/p3-final-integration`
-**Date merged:** 27 Nov 2026 (Increment 2); Increment 1 merged 28 Nov 2026 ([PR #4](https://github.com/ceetek1/visma/pull/4))
+final integration (this note, increments panel removed, D-06) → `chore/p3-final-integration` →
+[PR #5](https://github.com/ceetek1/visma/pull/5) (merged 29 Nov 2026)
+**Date merged:** 27 Nov 2026 (Increment 2); Increment 1 merged 28 Nov 2026 ([PR #4](https://github.com/ceetek1/visma/pull/4));
+final integration merged 29 Nov 2026 (PR #5)
 **Final `main` status (29 Nov 2026):** `dotnet build` 0 warnings, 0 errors · `dotnet test` 49 passed, 0 failed
 (34 unit, 15 integration)
 
@@ -32,18 +34,20 @@ final integration (this note, increments panel removed, D-06) → `chore/p3-fina
 | `src/Visma.Core/Services/VisitService.cs` | Check-in/out rules and dashboard figures (Person 3, PR #2) |
 | `src/Visma.Web/Program.cs` | `IVisitService` → `VisitService` registered (Person 3, PR #2) |
 | `src/Visma.Web/Controllers/VisitsController.cs` | Check-in wizard, pass, check-out, visit log |
-| `src/Visma.Web/Controllers/HomeController.cs` | Dashboard now reads `IVisitService` |
+| `src/Visma.Web/Controllers/HomeController.cs` | Dashboard now reads `IVisitService`; increments block and `NavigationHelper` dependency removed (PR #5) |
 | `src/Visma.Web/Models/VisitViewModels.cs` | `CheckInFindViewModel`, `CheckInFormModel`, `CheckInDetailsViewModel`, `VisitHistoryViewModel`, `VisitorPickRow` |
-| `src/Visma.Web/Models/ViewModels.cs` | `HomeIndexViewModel` gains `Stats`; `ActiveHosts` / `RegisteredVisitors` removed |
+| `src/Visma.Web/Models/ViewModels.cs` | `HomeIndexViewModel` gains `Stats`; `ActiveHosts` / `RegisteredVisitors` removed; `Increments` and the `IncrementStatus` record removed (PR #5) |
 | `src/Visma.Web/Infrastructure/LocalDay.cs` | Local calendar day → UTC start instant (uses the injected `TimeProvider`) |
 | `src/Visma.Web/Views/Visits/*.cshtml` | `CheckInFind`, `CheckInDetails`, `Pass`, `History`, partials `_CheckInSteps`, `_VisitorPickTable` |
-| `src/Visma.Web/Views/Home/Index.cshtml` | Live dashboard |
-| `src/Visma.Web/wwwroot/css/visma.css` | "Person 3" section: wizard, pass page, dashboard, visit log, stacked tables on phones, secondary buttons |
+| `src/Visma.Web/Views/Home/Index.cshtml` | Live dashboard; "Project increments" panel removed (PR #5) |
+| `src/Visma.Web/Views/Hosts/Index.cshtml` | Person 2's file: Deactivate/Reactivate icons as real markup instead of an encoded string (D-06, PR #5) |
+| `src/Visma.Web/wwwroot/css/visma.css` | "Person 3" section: wizard, pass page, dashboard, visit log, stacked tables on phones, secondary buttons; increments panel styles removed (PR #5) |
 | `tests/Visma.Tests/Services/VisitServiceTests.cs` | TC-U40–U51 |
 | `tests/Visma.Tests/Services/VisitFlowIntegrationTests.cs` | TC-I40–I41 |
 | `docs/03-design.md` | §4 class diagram updated; §6 sequence and §7 activity diagrams final |
-| `docs/04-test-plan.md` | §2.4–2.6 results; defects D-04, D-05 |
+| `docs/04-test-plan.md` | §2.4–2.6 results; defects D-04 to D-08 |
 | `docs/demo-script.md`, `docs/screenshots/p3-*.png` | Demo running order; 9 screenshots |
+| `docs/screenshots/qa-d06-hosts-buttons-fixed.png` | Hosts buttons after the D-06 fix |
 
 ## 3. Differences from the brief
 
