@@ -2,7 +2,11 @@
 
 **From:** Person 1 (Foundation)
 **Branch:** `feature/p1-foundation` → merged into `main`
-**Status:** builds with 0 warnings, 26/26 tests pass, app runs and seeds demo data.
+**Status at handoff (26 Nov 2026, [PR #1](https://github.com/ceetek1/visma/pull/1)):** builds with 0 warnings, 26/26 tests pass, app runs and seeds demo data.
+
+> **This note describes Increment 0 as it was handed over.** All three increments have since been merged; for the
+> finished system (49 tests, integration check, open defects) see [HANDOFF-P3.md](HANDOFF-P3.md). The "soon" tags in
+> §2 no longer appear on `main`.
 
 This note explains what already exists, what each of you builds next, and how to build it so the pieces fit together without merge conflicts. Read sections 1–4 together, then open **your brief** (section 5).
 

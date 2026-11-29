@@ -20,6 +20,9 @@ dotnet test --filter Level=Integration
 dotnet test --logger "console;verbosity=detailed"   # see each test name, for screenshots
 ```
 
+**Latest full run (29 Nov 2026, merged `main`, all three increments):** `dotnet test` → 49 passed, 0 failed
+(34 unit, 15 integration). The dated runs in each section below are the runs at the time that increment was tested.
+
 Tag new test classes with `[Trait("Level", "Unit")]` or `[Trait("Level", "Integration")]`, and put the test ID in a comment above each test.
 
 ### Test ID scheme
@@ -86,7 +89,7 @@ Planned cases from [P2-BRIEF.md §5](handoff/P2-BRIEF.md). Run on 28 Nov 2026: `
 | TC-U22 | FR-06 | Update visitor to another visitor's phone | Failure "Another visitor already uses this phone number." | Update Ada's phone to Ibrahim's; exact message returned | ✅ Pass |
 | TC-U23 | FR-06 | Update own record keeping the same phone | Success | Update Ada's name/email; CreatedAt preserved; phone unchanged | ✅ Pass |
 | TC-U24 | FR-06 | Update unknown id | Failure "Visitor not found." | Update ID 9999; exact message returned | ✅ Pass |
-| TC-U25 | FR-09 | Create host | Success; IsActive true | Host created with IsActive=true; fields trimmed | ✅ Pass |
+| TC-U25 | FR-08, FR-09 | Create host | Success; IsActive true | Host created with IsActive=true; fields trimmed | ✅ Pass |
 | TC-U26 | FR-10 | Deactivate host, then list active | Absent from active list; present in all hosts | Deactivated host removed from GetActiveAsync; still in GetAllAsync | ✅ Pass |
 | TC-U27 | FR-10 | SetActive on unknown id | Failure "Host not found." | SetActiveAsync(9999, false); exact message returned | ✅ Pass |
 | TC-U28 | FR-10 | Edit an inactive host | Stays inactive | Updated name/dept of inactive host; IsActive remains false | ✅ Pass |
