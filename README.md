@@ -54,13 +54,25 @@ VISMA follows the **Incremental** process model. Each increment is a working, de
 
 | Increment | Owner | Scope | Status |
 |---|---|---|---|
-| 0: Foundation | Person 1 | Solution structure, domain model, database, repositories, layout and theme, test infrastructure, documentation | Done |
-| 1: Registration and hosts | Person 2 | Register/search/edit visitors, returning-visitor lookup, host directory | To do |
-| 2: Visits and dashboard | Person 3 | Check-in, check-out, live dashboard, visit history | Done ([handoff](docs/handoff/HANDOFF-P3.md)) |
+| 0: Foundation | Person 1 | Solution structure, domain model, database, repositories, layout and theme, test infrastructure, documentation | Done ([PR #1](https://github.com/ceetek1/visma/pull/1), [handoff](docs/handoff/HANDOFF-P1.md)) |
+| 1: Registration and hosts | Person 2 | Register/search/edit visitors, returning-visitor lookup, host directory | Done ([PR #4](https://github.com/ceetek1/visma/pull/4), [handoff](docs/handoff/HANDOFF-P2.md)) |
+| 2: Visits and dashboard | Person 3 | Check-in, check-out, live dashboard, visit history | Done ([PR #2](https://github.com/ceetek1/visma/pull/2), [PR #3](https://github.com/ceetek1/visma/pull/3), [handoff](docs/handoff/HANDOFF-P3.md)) |
 
 Fill in names and matriculation numbers in [docs/01-project-plan.md](docs/01-project-plan.md#6-team-and-roles).
 
-**New to the codebase? Start with [docs/handoff/HANDOFF-P1.md](docs/handoff/HANDOFF-P1.md), then your own brief ([Person 2](docs/handoff/P2-BRIEF.md) · [Person 3](docs/handoff/P3-BRIEF.md)).**
+## Status
+
+All three increments are merged into `main`, and the final integration check passed on 29 Nov 2026
+([PR #5](https://github.com/ceetek1/visma/pull/5)).
+
+- `dotnet build`: 0 warnings, 0 errors · `dotnet test`: 49 passed (34 unit, 15 integration)
+- System tests TC-S01–S11 all pass; acceptance tests: 4 pass, TC-A01 partly (see defect D-07)
+- Open defects: **D-07** (registering from check-in takes an extra screen) and **D-08** (low-contrast Deactivate
+  button), both Person 2, neither blocks a core feature. See the [defect log](docs/04-test-plan.md#3-defect-log).
+- Still to do: record the demo video ([script](docs/demo-script.md)) and fill in the team's names.
+
+**For the state of the finished system, read [HANDOFF-P3.md](docs/handoff/HANDOFF-P3.md) (the final integration note).**
+To learn how the code fits together, start with [HANDOFF-P1.md](docs/handoff/HANDOFF-P1.md).
 
 ## Documentation
 
@@ -74,5 +86,8 @@ Fill in names and matriculation numbers in [docs/01-project-plan.md](docs/01-pro
 | [Handoff: Person 1](docs/handoff/HANDOFF-P1.md) | What the foundation provides; shared rules, patterns and UI kit |
 | [Brief: Person 2](docs/handoff/P2-BRIEF.md) | Registration and hosts: rules, screens, tests, docs to deliver |
 | [Brief: Person 3](docs/handoff/P3-BRIEF.md) | Visits and dashboard + QA lead duties |
-| [Handoff templates](docs/handoff/) | `HANDOFF-P2.md`, `HANDOFF-P3.md`, filled in when each increment is done |
+| [Handoff: Person 2](docs/handoff/HANDOFF-P2.md) | What Increment 1 delivered and how to check it |
+| [Handoff: Person 3](docs/handoff/HANDOFF-P3.md) | What Increment 2 delivered, plus the final integration check and test summary |
+| [Demo script](docs/demo-script.md) | Running order for the 3–5 minute demo video |
+| [Screenshots](docs/screenshots/) | Application screenshots for the report |
 | [Contributing](CONTRIBUTING.md) | Branches, commits, pull requests |

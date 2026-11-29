@@ -82,6 +82,18 @@ _Adjust dates to your submission deadline._
 | 4 | Integration, system testing, acceptance testing, bug fixes | All (QA lead: Person 3) | All tests pass |
 | 5 | Screenshots, demo video, final report PDF | All | Submission |
 
+**What actually happened** (merge dates from GitHub):
+
+| Date | Milestone | Pull request |
+|---|---|---|
+| 26 Nov 2026 | Increment 0 (foundation) merged | [PR #1](https://github.com/ceetek1/visma/pull/1) |
+| 27 Nov 2026 | Increment 2 (visits and dashboard) merged | [PR #2](https://github.com/ceetek1/visma/pull/2), [PR #3](https://github.com/ceetek1/visma/pull/3) |
+| 28 Nov 2026 | Increment 1 (registration and hosts) merged | [PR #4](https://github.com/ceetek1/visma/pull/4) |
+| 29 Nov 2026 | Integration, system and acceptance testing; defects D-06 to D-08 logged | [PR #5](https://github.com/ceetek1/visma/pull/5), [PR #6](https://github.com/ceetek1/visma/pull/6) |
+
+Increment 2 merged a day before Increment 1. Because the increments were independent (risk R1's mitigation), the
+app kept working in between: the Visitors and Hosts links showed "soon" until PR #4 landed.
+
 ## 6. Team and roles
 
 | Name | Matric. No. | Lifecycle role(s) | Increment |

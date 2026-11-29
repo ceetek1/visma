@@ -1,10 +1,7 @@
 # Handoff: Increment 1 (Registration and hosts)
 
-> **Template.** Person 2 fills this in when Increment 1 is finished. Replace every _[…]_ and delete this note.
-> It tells Person 3 and the report writer what was built, what changed from the brief, and how to check it.
-
 **From:** Andre Amakiri
-**Branch / PR:** `feature/p2-registration-hosts` → (PR to be opened)
+**Branch / PR:** `feature/p2-registration-hosts` → [PR #4](https://github.com/ceetek1/visma/pull/4)
 **Date merged:** 2026-11-28
 **Status:** builds with 0 warnings, 49/49 tests pass
 
@@ -68,7 +65,15 @@ All 49 automated tests pass (`dotnet test`).
 
 ## 6. Known issues / not done
 
-None known.
+Found during the final integration check (29 Nov 2026; see [04-test-plan.md §3](../04-test-plan.md#3-defect-log)):
+
+- **D-06 (fixed in PR #5):** the Deactivate/Reactivate buttons showed raw `<i …>` markup; `Views/Hosts/Index.cshtml`
+  now writes the icon as markup.
+- **D-07 (open):** after registering from check-in's *Register them*, `VisitorsController.Create` goes to visitor
+  details, so a first-time visitor needs 4 screens before the pass (TC-A01). Suggested fix: redirect to
+  `/Visits/CheckIn?visitorId={id}` when registration was opened from check-in.
+- **D-08 (open):** the yellow `btn-outline-warning` Deactivate button is below 4.5:1 contrast.
+- No `p2-*` screenshots in `docs/screenshots/` yet (§8).
 
 ## 7. Notes for Person 3
 

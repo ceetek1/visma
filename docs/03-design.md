@@ -8,8 +8,8 @@ All diagrams are written in [Mermaid](https://mermaid.js.org/), which GitHub ren
 | Use case | Final | Person 1 |
 | Layered architecture | Final | Person 1 |
 | Entity–relationship (data storage) | Final | Person 1 |
-| Class | Final for Core/Data and Increment 2; Person 2 adds their services | Person 1 (+ P2, P3) |
-| Sequence: register visitor | **Draft**: confirm against your code | Person 2 |
+| Class | Final (Core/Data, Increments 1 and 2) | Person 1 (+ P2, P3) |
+| Sequence: register visitor | Final (matches `VisitorsController.Create` / `VisitorService.RegisterAsync`) | Person 2 |
 | Sequence: check in | Final (matches `VisitsController` / `VisitService`) | Person 3 |
 | Activity: visit lifecycle | Final | Person 3 |
 
@@ -406,9 +406,8 @@ classDiagram
     HostsController ..> HostFormViewModel : binds
 ```
 
-> Person 3's classes (Increment 2) are in the diagram. Controllers depend only on the `IVisitService`
-> interface; `Program.cs` binds it to `VisitService`.
-> **Person 2:** add `VisitorService ..|> IVisitorService`, `HostService ..|> IHostService` and your controllers here.
+> Both increments' classes are in the diagram. Controllers depend only on the service interfaces
+> (`IVisitorService`, `IHostService`, `IVisitService`); `Program.cs` binds each one to its implementation.
 
 ## 5. Sequence diagram: register a new visitor (Person 2)
 

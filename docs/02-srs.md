@@ -57,7 +57,7 @@ Priority uses MoSCoW: **M**ust, **S**hould, **C**ould. *Owner* is the team membe
 
 | ID | Category | Requirement | How it is met / verified |
 |---|---|---|---|
-| NFR-01 | Usability | A returning visitor can be checked in within **3 screens** and about 30 seconds. | Check-in flow design (P3); acceptance test TC-A01 |
+| NFR-01 | Usability | A returning visitor can be checked in within **3 screens** and about 30 seconds. | Check-in flow design (P3); acceptance test TC-A02 |
 | NFR-02 | Usability | The interface works on screens from **375 px** (phone) to desktop, in light and dark mode, with high-legibility type and visible keyboard focus. | Responsive layout (P1); system test TC-S10 |
 | NFR-03 | Usability | Error messages say what is wrong and how to fix it. | Validation messages on entities; review |
 | NFR-04 | Performance | Any page loads in under **1 second** with 10,000 stored visits on a typical laptop. | Database indexes on phone, check-in time, (visitor, check-out) |
@@ -91,3 +91,8 @@ Security asks who visited the Bursary last Tuesday. The officer filters the visi
 Requirements were reviewed by all three members against the MVP brief (register, record purpose, identify host, track check-in/out). Each requirement has an owner, and each **M**ust requirement maps to at least one test case in [04-test-plan.md](04-test-plan.md).
 
 Validated by Person 2 on 2026-11-28: FR-01 to FR-10 implemented and covered by tests TC-U20–U28.
+
+Validated on 2026-11-29 against merged `main` (final integration check): FR-11 to FR-17 implemented and covered by
+TC-U40–U51, TC-I40–I41 and TC-S06–S11; FR-18 to FR-20 by TC-I01, TC-I11, TC-S01 and TC-S02. Every **M**ust requirement
+has at least one passing test in [04-test-plan.md](04-test-plan.md). One usability gap is open: a *first-time* visitor takes 4
+screens to check in (TC-A01, defect D-07); the returning-visitor target in NFR-01 is met (TC-A02).
