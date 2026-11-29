@@ -1,16 +1,17 @@
 # Handoff: Increment 2 (Visits and dashboard) and final integration
 
 This is the team's **final integration note**: it records the state of the system for the report and the demo.
-Sections 4 and 6 still need finishing once Increment 1 (Person 2) is merged and the demo is recorded.
+All three increments are merged. Section 6 still needs the demo video link once it is recorded.
 
 **From:** Person 3 (`eh1nm3n`): `VisitService` and its DI registration ([PR #2](https://github.com/ceetek1/visma/pull/2)).
 The remaining Increment 2 work (tests, screens, dashboard, docs, QA) was completed by Person 1 (`ceetek1`) on
 `feature/p3-visits-completion`, following [P3-BRIEF.md](P3-BRIEF.md).
 **Branch / PR:** `feature/p3-visits-dashboard` → [PR #2](https://github.com/ceetek1/visma/pull/2) (merged 27 Nov 2026);
-`feature/p3-visits-completion` → _PR to be opened_
-**Date merged:** service on 27 Nov 2026; the rest _not merged yet_
-**Status of `feature/p3-visits-completion`:** `dotnet build` 0 warnings, 0 errors · `dotnet test` 40 passed, 0 failed
-(25 unit, 15 integration)
+`feature/p3-visits-completion` → [PR #3](https://github.com/ceetek1/visma/pull/3) (merged 27 Nov 2026);
+final integration (this note, increments panel removed, D-06) → `chore/p3-final-integration`
+**Date merged:** 27 Nov 2026 (Increment 2); Increment 1 merged 28 Nov 2026 ([PR #4](https://github.com/ceetek1/visma/pull/4))
+**Final `main` status (29 Nov 2026):** `dotnet build` 0 warnings, 0 errors · `dotnet test` 49 passed, 0 failed
+(34 unit, 15 integration)
 
 ## 1. What was delivered
 
@@ -54,33 +55,38 @@ The remaining Increment 2 work (tests, screens, dashboard, docs, QA) was complet
   today's UTC offset, so a range that crosses a daylight-saving change would still be right.
 - **Step 2 already-on-site view:** besides the message, it shows the visitor's current pass and a Check out button that
   returns to step 2, so the officer can check them out and straight back in.
-- **The increments panel stays** on the dashboard until Increment 1 is merged (brief: remove once all three are merged).
+- **The increments panel** stayed on the dashboard until Increment 1 was merged, then was removed (as the brief says).
 
 ## 4. Integration check (on merged `main`)
 
-To run after Increment 1 is merged:
+Run on 29 Nov 2026 on `main` with all three increments, fresh database.
 
 | Check | Result |
 |---|---|
-| All sidebar links open real pages (no "soon" tags) | _Pending Increment 1_ (Check in and Visit log already lit) |
-| Visitor details "Check in" opens check-in with the visitor pre-selected | _Pending Increment 1_ (target URL `/Visits/CheckIn?visitorId={id}` works) |
-| Check-in "Register them" opens registration with the phone pre-filled | _Pending Increment 1_ (link appears once `Visitors/Create` exists) |
-| Visit log visitor names link to visitor details | _Pending Increment 1_ (link appears once `Visitors/Details` exists) |
+| All sidebar links open real pages (no "soon" tags) | ✅ Dashboard, Check in, Visitors, Hosts, Visit log all open real pages |
+| Visitor details "Check in" opens check-in with the visitor pre-selected | ✅ `/Visitors/Details/2` → *Check in* → step 2 for Ibrahim Musa |
+| Check-in "Register them" opens registration with the phone pre-filled | ✅ `/Visitors/Create?phone=…`; the Phone field is filled in |
+| Visit log visitor names link to visitor details | ✅ Names link to `/Visitors/Details/{id}` |
+| Deactivating a host (Person 2) removes them from check-in (Person 3) but not from history | ✅ See TC-A04 |
 | Fresh clone → `dotnet run` → demo data appears | ✅ Fresh database: Grace on site, 3 visitors, 6 active hosts |
 
-Then remove the increments panel: `HomeIndexViewModel.Increments`, the `Increments = [...]` block in
-`HomeController.Index`, and the `<section class="panel increments">` in `Views/Home/Index.cshtml`.
+The "Project increments" panel has been removed from the dashboard (`HomeIndexViewModel.Increments`,
+`IncrementStatus`, the `Increments` block in `HomeController.Index`, the view section and its CSS).
+
+Found during integration: **D-06** (raw `<i …>` markup on the Hosts buttons; fixed), **D-07** (first-time check-in
+takes 4 screens; open, Person 2) and **D-08** (low-contrast Deactivate button; open, Person 2). See
+[04-test-plan.md §3](../04-test-plan.md#3-defect-log).
 
 ## 5. Test summary (whole system)
 
 | Stage | IDs | Passed / total |
 |---|---|---|
-| Unit | TC-U01–U08, TC-U40–U51 | 20 / 20 IDs (25 test methods) |
+| Unit | TC-U01–U08, TC-U20–U28, TC-U40–U51 | 29 / 29 IDs (34 test methods) |
 | Integration | TC-I01–I12, TC-I40–I41 | 14 / 14 IDs (15 test methods) |
-| System | TC-S01–S11 | 8 pass, 1 partly (S05), 2 blocked on Increment 1 (S03, S04) |
-| Acceptance | TC-A01–A05 | 3 pass (A02, A03, A05), 1 partly (A04), 1 blocked (A01); team walkthrough still to do |
+| System | TC-S01–S11 | 11 / 11 pass (S03–S05 run by Person 2) |
+| Acceptance | TC-A01–A05 | 4 pass, 1 partly (A01: works, but 4 screens instead of 3, D-07); team walkthrough still to do |
 
-Person 2's TC-U20–U28 are not written yet. Open defects: None (D-04 and D-05 found and fixed in this increment).
+Open defects: **D-07** and **D-08** (both Person 2, neither blocks a core feature). D-04, D-05 and D-06 are fixed.
 
 ## 6. Demo
 
@@ -99,7 +105,8 @@ Person 2's TC-U20–U28 are not written yet. Open defects: None (D-04 and D-05 f
 ## 8. Documentation updated
 
 - [x] 03-design.md: check-in sequence and activity diagram finalised, class diagram updated
-- [x] 04-test-plan.md: §2.4–2.6 and defect log updated (S03/S04/A01 waiting on Increment 1)
+- [x] 04-test-plan.md: §2.4–2.6 and defect log updated, including the final A01/A04 runs and D-06 to D-08
 - [x] `docs/demo-script.md` written
 - [x] Screenshots collected in `docs/screenshots/` (`p3-*`; Person 2 adds `p2-*`)
-- [ ] 05-report-checklist.md: every item ticked (needs Increment 1, the video and the team's names)
+- [x] Integration check (§4) run on merged `main`
+- [ ] 05-report-checklist.md: every item ticked (needs the demo video and the team's names)
